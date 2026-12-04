@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root {
+      --bg-dark: #090d16;
+      --bg-accent: #131c31;
+      --brand-primary: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, var(--bg-accent) 0%, var(--bg-dark) 70%);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      box-sizing: border-box;
+    }
+
+    #hero-inner {
+      position: absolute;
+      inset: 108px 192px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--brand-primary);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .headline {
+      margin: 0;
+      font-size: 88px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      max-width: 1280px;
+    }
+
+    .subhead {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      max-width: 1080px;
+    }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      padding: 30px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 21px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hero" data-duration="5" data-width="1920" data-height="1080">
+    <div id="hero-inner">
+      <div id="hero-badge" class="badge" data-var-text="badge">AI Creator Studio</div>
+      <h1 id="hero-title" class="headline" data-var-text="headline">
+        Koddan Sinematik Videoya Deterministik Üretim Hattı
+      </h1>
+      <p id="hero-sub" class="subhead" data-var-text="subhead">
+        HTML + CSS + GSAP sahnelerini kare hassasiyetiyle MP4 formatına dönüştürün ve -14 LUFS ses standardıyla yayınlayın.
+      </p>
+      <div class="cards-row">
+        <div class="feature-card">
+          <h3>GSAP power3.out</h3>
+          <p>Akıcı ve deterministik zaman çizelgesi kontrolü</p>
+        </div>
+        <div class="feature-card">
+          <h3>HyperFrames</h3>
+          <p>Tarayıcıdan doğrudan kare-kare MP4 render</p>
+        </div>
+        <div class="feature-card">
+          <h3>FFmpeg -14 LUFS</h3>
+          <p>Yayın kalitesinde otomatik ses normalizasyonu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({
+      paused: true,
+      defaults: { ease: "power3.out" }
+    });
+
+    tl.from("#hero-badge", { y: 24, opacity: 0, duration: 0.55 }, 0.15)
+      .from("#hero-title", { y: 44, opacity: 0, duration: 0.75 }, 0.30)
+      .from("#hero-sub", { y: 32, opacity: 0, duration: 0.65 }, 0.50)
+      .from(".feature-card", { y: 36, opacity: 0, stagger: 0.12, duration: 0.65 }, 0.75)
+      .to("#hero-inner", { y: -12, opacity: 0, duration: 0.45, ease: "power2.in" }, 4.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hero"] = tl;
+  </script>
+</template>
