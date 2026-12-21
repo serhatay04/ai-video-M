@@ -98,7 +98,11 @@ if ($Mode -eq "install") {
   if (-not (Test-Path (Join-Path $blenderLib ".git"))) {
     git clone --depth 1 https://github.com/arjun988/blender-skills.git $blenderLib
   }
-  Invoke-WebRequest -Uri "https://github.com/ahujasid/blender-mcp/raw/main/addon.py" -OutFile (Join-Path $blenderLib "blender-mcp-addon.py") -UseBasicParsing
+  Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ahujasid/mcp-for-blender/main/addon.py" -OutFile (Join-Path $blenderLib "blender-mcp-addon.py") -UseBasicParsing
+  if (-not (Get-Command mcp-for-blender -ErrorAction SilentlyContinue)) {
+    if (Get-Command uv -ErrorAction SilentlyContinue) { uv tool install --python 3.12 mcp-for-blender }
+    else { pip install -U mcp-for-blender }
+  }
 }
 
 Write-Host "`n--- Tool & Package Verification Matrix ---" -ForegroundColor Green
@@ -133,13 +137,18 @@ $checks += [pscustomobject]@{ Component = "find-skills"; Status = $(if ($findSki
 
 $lemoOk = Test-Path (Join-Path $HOME "lemo-opuscar\AGENTS.md")
 $lemoCoreOk = Test-Path (Join-Path $HOME "lemo-opuscar\.venv\.lemo-core")
-$checks += [pscustomobject]@{ Component = "lemo-opuscar"; Status = $(if ($lemoOk) { "OK" } else { "MISSING" }); Detail = $(if ($lemoOk) { "~/lemo-opuscar (core deps: $lemoCoreOk)" } else { "Run setup.sh" }) }
+$lemoVoiceOk = (Test-Path (Join-Path $HOME "lemo-opuscar\.venv\.lemo-voice")) -and (Test-Path (Join-Path $HOME "lemo-opuscar\core\tts\kokoro-v1.0.onnx"))
+$lemoMusicOk = Test-Path (Join-Path $HOME "lemo-opuscar\.venv\.lemo-music")
+$checks += [pscustomobject]@{ Component = "lemo-opuscar"; Status = $(if ($lemoOk) { "OK" } else { "MISSING" }); Detail = $(if ($lemoOk) { "~/lemo-opuscar (core: $lemoCoreOk, voice: $lemoVoiceOk, music: $lemoMusicOk)" } else { "Run setup.sh" }) }
 
 $blenderSkillsOk = Test-Path (Join-Path $HOME "blender-skills\.claude\skills\blender-director\SKILL.md")
+$blenderMcpExe = Get-Command "mcp-for-blender" -ErrorAction SilentlyContinue
 $blenderExe = Get-Command "blender" -ErrorAction SilentlyContinue
 if (-not $blenderExe) {
   $blenderExe = Get-ChildItem "C:\Program Files\Blender Foundation" -Filter "blender.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
 }
-$checks += [pscustomobject]@{ Component = "blender-skills"; Status = $(if ($blenderSkillsOk) { "OK" } else { "MISSING" }); Detail = $(if ($blenderSkillsOk) { "94 skills in ~/blender-skills | Blender app: $(if ($blenderExe) { 'Installed' } else { 'Not installed (manual step)' })" } else { "git clone https://github.com/arjun988/blender-skills ~/blender-skills" }) }
+$blenderAppDetail = if ($blenderExe) { "Installed ($($blenderExe.Directory.Name))" } else { "Not installed (manual step)" }
+$blenderMcpDetail = if ($blenderMcpExe) { "mcp-for-blender OK" } else { "mcp-for-blender MISSING" }
+$checks += [pscustomobject]@{ Component = "blender-skills"; Status = $(if ($blenderSkillsOk) { "OK" } else { "MISSING" }); Detail = $(if ($blenderSkillsOk) { "94 skills in ~/blender-skills | Blender: $blenderAppDetail | $blenderMcpDetail" } else { "git clone https://github.com/arjun988/blender-skills ~/blender-skills" }) }
 
 $checks | Format-Table -AutoSize

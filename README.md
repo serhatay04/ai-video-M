@@ -52,7 +52,7 @@ Bu proje aşağıdaki açık kaynak çalışmalarını referans alır ve birleş
 1. **Vercel `skills` (`find-skills`):** https://github.com/vercel-labs/skills — *MIT License* (Dizin: https://skills.sh/)
 2. **Vercel `agent-browser`:** https://github.com/vercel-labs/agent-browser — *Apache-2.0 License*
 3. **Lemo Opuscar:** https://github.com/lemomo-ai/lemo-opuscar — *Kod: MIT License · Dokümanlar: CC BY-NC 4.0 (film yapım uyarlama izniyle) · Demo Filmler: CC BY 4.0* (Lemomo / LemoLab)
-4. **Blender Skills:** https://github.com/arjun988/blender-skills — *MIT License* (Blender MCP: https://github.com/ahujasid/blender-mcp — *MIT License*)
+4. **Blender Skills:** https://github.com/arjun988/blender-skills — *MIT License* (MCP for Blender / eski `blender-mcp`: https://github.com/ahujasid/mcp-for-blender — *GPL-3.0 License*)
 5. **Earshot:** https://github.com/Leonxlnx/earshot — *MIT License* (Modeller: *Apache-2.0* & *BSD-3-Clause*; Kamu malı ses verileri: *CC0*)
 6. **FFmpeg:** https://github.com/FFmpeg/FFmpeg — *LGPL v2.1+ / GPL v2+*
 7. **yt-dlp:** https://github.com/yt-dlp/yt-dlp — *The Unlicense*

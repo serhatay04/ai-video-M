@@ -49,12 +49,16 @@ if [ "$MODE" = "install" ]; then
 
   echo "[6/6] Cloning Blender Skills pack..."
   [ -d "$HOME/blender-skills/.git" ] || git clone --depth 1 https://github.com/arjun988/blender-skills.git "$HOME/blender-skills"
-  curl -fsSL "https://github.com/ahujasid/blender-mcp/raw/main/addon.py" -o "$HOME/blender-skills/blender-mcp-addon.py"
+  curl -fsSL "https://raw.githubusercontent.com/ahujasid/mcp-for-blender/main/addon.py" -o "$HOME/blender-skills/blender-mcp-addon.py"
+  if ! command -v mcp-for-blender >/dev/null 2>&1; then
+    if command -v uv >/dev/null 2>&1; then uv tool install --python 3.12 mcp-for-blender
+    else pip install -U mcp-for-blender; fi
+  fi
 fi
 
 echo ""
 echo "--- Verification Summary ---"
-for cmd in node npm python git gh ffmpeg yt-dlp whisper agent-browser hyperframes earshot blender; do
+for cmd in node npm python git gh ffmpeg yt-dlp whisper agent-browser hyperframes earshot mcp-for-blender blender; do
   if command -v "$cmd" >/dev/null 2>&1; then
     printf "  [OK]      %-16s -> %s\n" "$cmd" "$(command -v "$cmd")"
   else
